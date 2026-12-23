@@ -72,28 +72,3 @@
     gap: 10px;
   }
 }
-@media (max-width: 768px) {
-  .site-header {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1001;
-  }
-
-  .main-nav {
-    display: none;
-    width: 100%;
-  }
-
-  .main-nav.is-open,
-  .main-nav.open {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-}
