@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AD-ZATLOUKAL – mezinárodní nákladní doprava po celé Evropě. Nezávazná poptávka přepravy.">
+  <title>AD-ZATLOUKAL | Nákladní doprava po Evropě</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AD-ZATLOUKAL – úvod">
+      <span class="brand-mark">AD<span>·</span></span>
+      <span class="brand-name">ZATLOUKAL<small>MEZINÁRODNÍ DOPRAVA</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Hlavní navigace">
+      <a class="active" href="index.html">Poptávka</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <a class="header-phone" href="tel:+420603706049"><span class="phone-icon">↗</span> 603 706 049</a>
+    <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> NÁKLADNÍ DOPRAVA PO EVROPĚ</div>
+        <h1>VAŠE PŘEPRAVA.<br><em>NAŠE STAROST.</em></h1>
+        <p>Spolehlivá přeprava vašeho nákladu napříč Evropou. Napište nám, co potřebujete převézt, a připravíme vám nabídku.</p>
+        <a class="button button-orange" href="#poptavka">VYTVOŘIT POPTÁVKU <span>↘</span></a>
+        <div class="hero-note"><span class="note-line"></span> FLEXIBILNĚ · SPOLEHLIVĚ · PO CELÉ EVROPĚ</div>
+      </div>
+      <div class="hero-side">AD-ZATLOUKAL <span>TRANSPORT</span></div>
+    </section>
+
+    <section class="request-section" id="poptavka">
+      <div class="section-intro">
+        <div class="eyebrow dark"><span></span> RYCHLÁ A NEZÁVAZNÁ POPTÁVKA</div>
+        <h2>Kam potřebujete<br><em>náklad doručit?</em></h2>
+        <p>Vyplňte několik základních údajů. Ozveme se vám s dalšími informacemi a možnostmi přepravy.</p>
+        <div class="contact-mini">
+          <div class="mini-icon">↗</div>
+          <div><small>Raději se domluvíte telefonicky?</small><a href="tel:+420603706049">603 706 049</a></div>
+        </div>
+      </div>
+
+      <form class="request-form" id="requestForm">
+        <div class="form-top"><span>01 / POPTÁVKA PŘEPRAVY</span><span class="required-note">* Povinné údaje</span></div>
+        <div class="form-grid">
+          <label class="field"><span>ODKUD <b>*</b></span><input name="from" required placeholder="Město, stát"></label>
+          <label class="field"><span>KAM <b>*</b></span><input name="to" required placeholder="Město, stát"></label>
+          <label class="field"><span>DRUH NÁKLADU</span><input name="cargo" placeholder="Např. paletové zboží"></label>
+          <label class="field"><span>TERMÍN NAKLÁDKY</span><input name="date" type="date"></label>
+          <label class="field"><span>HMOTNOST / MNOŽSTVÍ</span><input name="weight" placeholder="Např. 8 000 kg / 12 palet"></label>
+          <label class="field"><span>ROZMĚRY / POZNÁMKA</span><input name="dimensions" placeholder="Rozměry, speciální požadavky…"></label>
+        </div>
+        <div class="form-divider"><span>02 / VAŠE KONTAKTNÍ ÚDAJE</span></div>
+        <div class="form-grid">
+          <label class="field"><span>JMÉNO / FIRMA <b>*</b></span><input name="name" required placeholder="Vaše jméno nebo název firmy"></label>
+          <label class="field"><span>TELEFON <b>*</b></span><input name="phone" type="tel" required placeholder="+420"></label>
+          <label class="field full"><span>E-MAIL <b>*</b></span><input name="email" type="email" required placeholder="vas@email.cz"></label>
+          <label class="field full"><span>DOPLŇUJÍCÍ INFORMACE</span><textarea name="message" rows="3" placeholder="Napište nám další informace k přepravě…"></textarea></label>
+        </div>
+        <div class="form-bottom">
+          <p>Odesláním poptávky souhlasíte s tím, že vás můžeme kontaktovat ohledně vaší žádosti.</p>
+          <button class="button button-orange submit-button" type="submit">ODESLAT POPTÁVKU <span>↗</span></button>
+        </div>
+        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">AD<span>·</span></span><span class="brand-name">ZATLOUKAL<small>MEZINÁRODNÍ DOPRAVA</small></span></a>
+    <span>© <span id="year"></span> AD-ZATLOUKAL</span>
+    <a href="kontakt.html">KONTAKT <span>↗</span></a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
