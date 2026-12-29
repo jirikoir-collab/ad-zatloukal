@@ -110,3 +110,13 @@
 .address-suggestions li:hover {
   background: #f4f6f8;
 }
+.request-section,
+.request-form {
+  overflow: visible;
+}
+
+.address-suggestions li {
+  padding: 13px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+}
