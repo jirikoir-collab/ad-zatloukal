@@ -66,7 +66,7 @@ document.querySelectorAll('.address-input').forEach(input => {
     timeout = setTimeout(async () => {
       try {
         // Omezení na Evropu (cca souřadnice bbox) a češtinu/angličtinu
-        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=6&lang=cs&bbox=-11,34,35,71`;
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=6&bbox=-11,34,35,71`;
         const res = await fetch(url);
         const data = await res.json();
 
