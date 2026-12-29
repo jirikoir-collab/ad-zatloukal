@@ -37,7 +37,7 @@
         <div class="eyebrow"><span></span> NÁKLADNÍ DOPRAVA PO EVROPĚ</div>
         <h1>VAŠE PŘEPRAVA.<br><em>NAŠE STAROST.</em></h1>
         <p>Spolehlivá přeprava vašeho nákladu napříč Evropou. Napište nám, co potřebujete převézt, a připravíme vám nabídku.</p>
-        <a class="button button-orange" href="#poptavka">VYTVOŘIT POPTÁVKU</a>
+        <a class="button button-orange" href="#poptavka">VYTVOŘIT POPTÁVKU <span>↘</span></a>
         <div class="hero-note"><span class="note-line"></span> FLEXIBILNĚ · SPOLEHLIVĚ · PO CELÉ EVROPĚ</div>
       </div>
       <div class="hero-side">AD-ZATLOUKAL <span>TRANSPORT</span></div>
@@ -56,11 +56,11 @@
       <form class="request-form" id="requestForm">
         <div class="form-top"><span>01 / POPTÁVKA PŘEPRAVY</span><span class="required-note">* Povinné údaje</span></div>
         <div class="form-grid">
-          <label class="field"><span>ODKUD <b>*</b></span><input name="from" required placeholder="Město, stát"></label>
-          <label class="field"><span>KAM <b>*</b></span><input name="to" required placeholder="Město, stát"></label>
-          <label class="field"><span>DRUH NÁKLADU</span><input name="cargo" placeholder="Např. paletové zboží"></label>
-          <label class="field"><span>TERMÍN NAKLÁDKY</span><input name="date" type="date"></label>
-          <label class="field"><span>HMOTNOST / MNOŽSTVÍ</span><input name="weight" placeholder="Např. 8 000 kg / 12 palet"></label>
+          <label class="field"> <span>ODKUD <b>*</b></span><input class="address-input" name="from" required placeholder="Ulice, město, stát" autocomplete="off"></label>
+         <label class="field"><span>KAM <b>*</b></span><input class="address-input" name="to" required placeholder="Ulice, město, stát" autocomplete="off"></label>
+          <label class="field"><span>DRUH NÁKLADU <b>*</b></span><input name="cargo" required placeholder="Např. paletové zboží"></label>
+          <label class="field"><span>TERMÍN NAKLÁDKY <b>*</b></span><input name="date" type="date" required></label>
+          <label class="field"><span>HMOTNOST / MNOŽSTVÍ <b>*</b></span><input name="weight" required placeholder="Např. 8 000 kg / 12 palet"></label>
           <label class="field"><span>ROZMĚRY / POZNÁMKA</span><input name="dimensions" placeholder="Rozměry, speciální požadavky…"></label>
         </div>
         <div class="form-divider"><span>02 / VAŠE KONTAKTNÍ ÚDAJE</span></div>

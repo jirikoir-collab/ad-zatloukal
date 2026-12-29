@@ -45,3 +45,68 @@ ${data.get("message") || "Neuvedeno"}`
     window.location.href = `mailto:info@ad-zatloukal.cz?subject=${subject}&body=${body}`;
   });
 }
+
+document.querySelectorAll('.address-input').forEach(input => {
+  let timeout;
+  let list = document.createElement('ul');
+  list.className = 'address-suggestions';
+  list.style.display = 'none';
+  input.parentElement.appendChild(list);
+
+  input.addEventListener('input', () => {
+    clearTimeout(timeout);
+    const query = input.value.trim();
+
+    if (query.length < 3) {
+      list.style.display = 'none';
+      return;
+    }
+
+    // Počká 300 ms po dopsání, aby neposílal zbytečně moc požadavků
+    timeout = setTimeout(async () => {
+      try {
+        // Omezení na Evropu (cca souřadnice bbox) a češtinu/angličtinu
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=6&lang=cs&bbox=-11,34,35,71`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        list.innerHTML = '';
+        if (!data.features || data.features.length === 0) {
+          list.style.display = 'none';
+          return;
+        }
+
+        data.features.forEach(feature => {
+          const p = feature.properties;
+          const street = [p.street, p.housenumber].filter(Boolean).join(' ');
+          const city = [p.postcode, p.city || p.town || p.village].filter(Boolean).join(' ');
+          const country = p.country || '';
+
+          // Složení čitelné adresy
+          const fullAddress = [p.name !== p.street ? p.name : '', street, city, country]
+            .filter(Boolean)
+            .join(', ');
+
+          const li = document.createElement('li');
+          li.textContent = fullAddress;
+          li.addEventListener('click', () => {
+            input.value = fullAddress;
+            list.style.display = 'none';
+          });
+          list.appendChild(li);
+        });
+
+        list.style.display = 'block';
+      } catch (err) {
+        list.style.display = 'none';
+      }
+    }, 300);
+  });
+
+  // Zavření seznamu při kliknutí mimo
+  document.addEventListener('click', (e) => {
+    if (!input.parentElement.contains(e.target)) {
+      list.style.display = 'none';
+    }
+  });
+});
