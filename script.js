@@ -18,31 +18,39 @@ if (year) year.textContent = new Date().getFullYear();
 const form = document.getElementById("requestForm");
 const feedback = document.getElementById("formFeedback");
 if (form) {
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const subject = encodeURIComponent("Poptávka přepravy – AD-ZATLOUKAL");
-    const body = encodeURIComponent(
-`NOVÁ POPTÁVKA PŘEPRAVY
 
-Odkud: ${data.get("from")}
-Kam: ${data.get("to")}
-Druh nákladu: ${data.get("cargo") || "Neuvedeno"}
-Termín nakládky: ${data.get("date") || "Neuvedeno"}
-Hmotnost / množství: ${data.get("weight") || "Neuvedeno"}
-Rozměry / poznámka: ${data.get("dimensions") || "Neuvedeno"}
+    const submitBtn = form.querySelector(".submit-button");
+    const payload = Object.fromEntries(new FormData(form).entries());
 
-KONTAKT
-Jméno / firma: ${data.get("name")}
-Telefon: ${data.get("phone")}
-E-mail: ${data.get("email")}
+    if (submitBtn) submitBtn.disabled = true;
+    if (feedback) feedback.textContent = "Odesílám poptávku…";
 
-Doplňující informace:
-${data.get("message") || "Neuvedeno"}`
-    );
-    feedback.textContent = "Otevíráme váš e-mailový program s připravenou poptávkou…";
-    window.location.href = `mailto:info@ad-zatloukal.cz?subject=${subject}&body=${body}`;
+    try {
+      const res = await fetch("/api/poptavka", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Nepodařilo se odeslat poptávku.");
+      }
+
+      form.reset();
+      if (feedback) {
+        feedback.textContent = "Poptávka byla úspěšně odeslána. Brzy se ozveme.";
+      }
+    } catch (err) {
+      if (feedback) {
+        feedback.textContent = err.message || "Chyba při odesílání, zkuste to prosím znovu.";
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
