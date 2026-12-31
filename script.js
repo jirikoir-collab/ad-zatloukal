@@ -23,21 +23,26 @@ if (form) {
     if (!form.reportValidity()) return;
 
     const submitBtn = form.querySelector(".submit-button");
-    const payload = Object.fromEntries(new FormData(form).entries());
+    const formData = new FormData(form);
+
+    // Nastavení pro FormSubmit (předmět e-mailu, tabulkový vzhled, vypnutí captchy)
+    formData.append("_subject", "Nová poptávka přepravy – AD-ZATLOUKAL");
+    formData.append("_template", "table");
+    formData.append("_captcha", "false");
 
     if (submitBtn) submitBtn.disabled = true;
     if (feedback) feedback.textContent = "Odesílám poptávku…";
 
     try {
-      const res = await fetch("/api/poptavka", {
+      const res = await fetch("https://formsubmit.co/ajax/info@ad-zatloukal.cz", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Accept": "application/json" },
+        body: formData,
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error || "Nepodařilo se odeslat poptávku.");
+      if (!res.ok || data.success === "false") {
+        throw new Error(data.message || "Nepodařilo se odeslat poptávku.");
       }
 
       form.reset();
